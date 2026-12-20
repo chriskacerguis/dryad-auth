@@ -10,3 +10,7 @@ Any static file server bound to localhost works, for example:
 ```sh
 python3 -m http.server 8080 --bind 127.0.0.1
 ```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
