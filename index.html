@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DRYAD Authenticator Sheet Generator</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<nav class="no-print">
+  <div class="container">
+    <div class="nav-inner">
+      <div class="brand">
+        <span class="brand-mark">DA</span>
+        DRYAD Authenticator Sheet Generator
+      </div>
+      <span class="nav-meta">runs entirely offline &middot; no data leaves this page</span>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div class="container">
+
+    <div class="no-print">
+      <h1>Authenticator sheet</h1>
+      <p class="lede">
+        Generates a full twelve-month authenticator list &mdash; an AUTHENTICATE and a VERIFICATION
+        word pair for every day of every month &mdash; laid out as a two-sided fold sheet ready to print.
+        Everything is derived from the seed with PBKDF2 and HMAC-SHA-256, so the same seed and
+        year always reproduce the identical sheet on any machine, while nobody without the seed
+        can predict any of it.
+      </p>
+
+      <div class="card">
+        <div class="card-body">
+          <div class="controls">
+            <div class="field">
+              <label for="year">Year</label>
+              <!-- value is filled in with the current year at startup -->
+              <input type="number" id="year" min="1900" max="2999" step="1">
+            </div>
+
+            <div class="field">
+              <label for="designator">List designator</label>
+              <input type="text" id="designator" class="mono" maxlength="6" autocomplete="off">
+              <p class="hint">Edition ID printed in the header.</p>
+            </div>
+
+            <div class="field span-2">
+              <label for="seed">Seed</label>
+              <input type="text" id="seed" class="mono" autocomplete="off" spellcheck="false">
+              <p class="hint">This is the key. Anyone holding it reproduces this exact sheet; nobody
+              without it can predict a single pair. Prefer <b>Random seed</b> over a phrase you
+              thought up, and protect it like the sheet itself.</p>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn-primary" id="generate">Generate sheet</button>
+            <button type="button" class="btn-secondary" id="random">Random seed</button>
+            <button type="button" class="btn-secondary" id="print">Print all / Save PDF</button>
+            <button type="button" class="btn-secondary" id="print-envelope">Print envelope only</button>
+            <button type="button" class="btn-secondary" id="download">Download .txt</button>
+          </div>
+
+          <div class="notice error" id="error" hidden></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head no-print">
+      <h2>Preview</h2>
+      <span class="pill" id="summary">&mdash;</span>
+    </div>
+
+    <div class="sheet-scroll" id="output"></div>
+
+  </div>
+</main>
+
+<footer class="no-print">
+  <div class="container">
+    <p>Offline app &middot; nothing is transmitted, stored, or logged</p>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>

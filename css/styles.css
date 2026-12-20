@@ -1,0 +1,261 @@
+/* ---- design tokens (mirrors the shared design system) ---- */
+:root {
+  --gray-50:#f9fafb;  --gray-200:#e5e7eb; --gray-300:#d1d5db; --gray-400:#9ca3af;
+  --gray-500:#6b7280; --gray-700:#374151; --gray-900:#111827;
+  --indigo-100:#e0e7ff; --indigo-600:#4f46e5; --indigo-700:#4338ca; --indigo-800:#3730a3;
+  --amber-50:#fffbeb; --amber-200:#fde68a; --amber-800:#92400e;
+  --red-50:#fef2f2;   --red-200:#fecaca;  --red-800:#991b1b;
+  --radius-lg:.5rem;   --radius-xl:.75rem;  --radius-full:9999px;
+  --shadow-sm:0 1px 2px 0 rgb(0 0 0 / .05);
+  --shadow-md:0 4px 6px -1px rgb(0 0 0 / .1), 0 2px 4px -2px rgb(0 0 0 / .1);
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: "Courier New", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* Envelope geometry — a #10 fed short edge first. The face is printed
+     straight onto the envelope, so the padding is not taste: it is the
+     unprintable strip every inkjet and laser reserves at the paper edge,
+     widest on the two feed edges. Screen and print read these same values,
+     so the preview is dimensionally the thing that comes out of the tray. */
+  --env-w: 4.125in;  --env-h: 9.5in;
+  --env-pad-y: .45in; --env-pad-x: .4in;
+}
+
+* { box-sizing: border-box; }
+html, body { margin:0; padding:0; }
+body {
+  background: var(--gray-50);
+  color: var(--gray-700);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- app chrome ---- */
+.container { max-width: 80rem; margin: 0 auto; padding: 0 1rem; width: 100%; }
+@media (min-width: 640px) { .container { padding: 0 1.5rem; } }
+@media (min-width: 1024px) { .container { padding: 0 2rem; } }
+
+nav {
+  background:#fff; border-bottom:1px solid var(--gray-200);
+  position: sticky; top:0; z-index:10;
+}
+.nav-inner { display:flex; align-items:center; justify-content:space-between; gap:1rem; height:4rem; flex-wrap:wrap; }
+.brand { display:flex; align-items:center; gap:.625rem; font-weight:700; color:var(--gray-900); font-size:.9375rem; letter-spacing:.01em; }
+.brand-mark {
+  display:flex; align-items:center; justify-content:center;
+  height:1.75rem; width:1.75rem; border-radius:var(--radius-full);
+  background:var(--indigo-100); color:var(--indigo-700);
+  font-size:.6875rem; font-weight:700; font-family:var(--mono);
+}
+.nav-meta { font-size:.75rem; color:var(--gray-400); font-family:var(--mono); }
+
+main { flex:1; padding:2rem 0; }
+
+h1 { font-size:1.5rem; font-weight:600; color:var(--gray-900); margin:0 0 .375rem; letter-spacing:-.01em; }
+.lede { color:var(--gray-500); margin:0 0 1.5rem; }
+
+.card {
+  background:#fff; border:1px solid var(--gray-200);
+  border-radius:var(--radius-xl); box-shadow:var(--shadow-sm);
+}
+.card-body { padding:1.25rem; }
+@media (min-width:640px) { .card-body { padding:1.5rem; } }
+
+.controls { display:grid; grid-template-columns:1fr; gap:1rem 1.25rem; }
+@media (min-width:640px) { .controls { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (min-width:1024px) { .controls { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+.field { min-width:0; }
+/* Seed takes two of the four columns, so it shares the row with year and
+   designator; on the 2-column layout it spans the full width instead. */
+@media (min-width:640px) { .field.span-2 { grid-column: span 2; } }
+
+label { display:block; font-size:.875rem; font-weight:500; color:var(--gray-700); margin-bottom:.25rem; }
+.hint { font-size:.75rem; color:var(--gray-400); margin-top:.375rem; }
+input[type=text], input[type=number], select {
+  display:block; width:100%; border:1px solid var(--gray-300);
+  border-radius:var(--radius-lg); padding:.5rem .75rem;
+  font-size:.875rem; font-family:inherit; color:var(--gray-900);
+  background:#fff; box-shadow:var(--shadow-sm);
+}
+input:focus, select:focus {
+  outline:none; border-color:var(--indigo-600);
+  box-shadow:0 0 0 1px var(--indigo-600);
+}
+input.mono { font-family:var(--mono); }
+
+.actions { display:flex; flex-wrap:wrap; gap:.625rem; margin-top:1.25rem; padding-top:1.25rem; border-top:1px solid var(--gray-200); }
+button {
+  display:inline-flex; align-items:center; gap:.5rem;
+  border-radius:var(--radius-lg); padding:.625rem 1.25rem;
+  font-size:.875rem; font-weight:600; font-family:inherit;
+  cursor:pointer; border:none; box-shadow:var(--shadow-sm);
+  transition:background-color .15s, box-shadow .15s, color .15s;
+}
+button:focus-visible { outline:none; box-shadow:0 0 0 2px #fff, 0 0 0 4px var(--indigo-600); }
+.btn-primary { background:var(--indigo-600); color:#fff; }
+.btn-primary:hover { background:var(--indigo-700); }
+.btn-primary:active { background:var(--indigo-800); }
+.btn-secondary { background:#fff; color:var(--gray-700); box-shadow:inset 0 0 0 1px var(--gray-300), var(--shadow-sm); }
+.btn-secondary:hover { background:var(--gray-50); }
+
+.notice {
+  display:flex; gap:.625rem; align-items:flex-start;
+  background:var(--amber-50); border:1px solid var(--amber-200);
+  color:var(--amber-800); border-radius:var(--radius-lg);
+  padding:.75rem .875rem; font-size:.8125rem; margin-top:1.25rem;
+}
+.notice.error { background:var(--red-50); border-color:var(--red-200); color:var(--red-800); }
+.notice[hidden] { display:none; }
+button[disabled] { opacity:.6; cursor:progress; }
+
+/* Equal side tracks put the heading in the true centre of the card width,
+   independent of how wide the summary pill grows. */
+.section-head {
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:baseline;
+  gap:1rem; margin:2rem 0 .75rem;
+}
+.section-head h2 {
+  grid-column:2; text-align:center;
+  font-size:1rem; font-weight:600; color:var(--gray-900); margin:0;
+}
+.section-head .pill { grid-column:3; justify-self:end; }
+/* Too narrow for three tracks — stack and centre both. */
+@media (max-width:639px) {
+  .section-head { grid-template-columns:1fr; gap:.5rem; justify-items:center; }
+  .section-head h2, .section-head .pill { grid-column:1; justify-self:center; }
+}
+.pill {
+  display:inline-flex; align-items:center; gap:.375rem;
+  border-radius:var(--radius-full); font-size:.75rem; font-weight:600;
+  padding:.125rem .625rem; background:var(--indigo-100); color:var(--indigo-700);
+  font-family:var(--mono);
+}
+
+/* ---- the document itself ---- */
+.sheet-scroll { overflow-x:auto; padding-bottom:.5rem; }
+.sheet {
+  background:#fff; color:#000;
+  font-family:var(--mono);
+  border:1px solid var(--gray-200);
+  border-radius:var(--radius-xl);
+  box-shadow:var(--shadow-md);
+  padding:1.5rem 1.75rem;
+  /* Auto side margins centre the sheet when the viewport is wider than it is;
+     they collapse to zero once it overflows and .sheet-scroll takes over. */
+  margin:0 auto 1.5rem;
+  width:64rem; max-width:100%;
+  font-size:9.5px; line-height:1.42;
+}
+.fouo {
+  text-align:center; font-weight:700; letter-spacing:.18em;
+  font-size:10px; text-transform:uppercase;
+}
+.sheet-head {
+  display:flex; justify-content:space-between; align-items:flex-start;
+  gap:2rem; margin:.75rem 0 1.25rem;
+}
+.sheet-title { text-align:right; letter-spacing:.08em; }
+.sheet-title .t1 { font-weight:700; }
+.sheet-id { letter-spacing:.08em; }
+
+.months { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.5rem 2rem; }
+.month { break-inside:avoid; }
+.month-name { text-align:center; letter-spacing:.14em; margin-bottom:.75rem; white-space:nowrap; }
+.col-heads { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:.375rem; }
+.col-heads span { letter-spacing:.1em; }
+.rows { display:grid; grid-template-columns:1fr 1fr; gap:0 1rem; }
+.row { white-space:nowrap; }
+.row .num { display:inline-block; width:1.5em; text-align:right; margin-right:.5em; }
+
+.sheet-foot {
+  margin-top:1.25rem; display:grid; align-items:end; gap:2rem;
+  grid-template-columns:1fr auto 1fr;
+}
+.sheet-foot .page { letter-spacing:.08em; }
+
+/* ---- envelope face (#10, held portrait: 4.125in x 9.5in) ---- */
+.env-wrap { display:flex; justify-content:center; }
+.envelope {
+  width:var(--env-w); height:var(--env-h);
+  background:#fff; color:#000;
+  font-family:var(--sans);
+  /* The one type knob: every size below is em-relative, so fitEnvelope()
+     can shrink the whole face by moving this single value. */
+  font-size:8pt; line-height:1.32;
+  padding:var(--env-pad-y) var(--env-pad-x);
+  /* Outline rather than border — it marks the envelope edge on screen
+     without taking a pixel out of the box the print run measures. */
+  outline:1px dashed var(--gray-300);
+  border-radius:2px;
+  box-shadow:var(--shadow-md);
+  margin-bottom:1.5rem;
+  display:flex; flex-direction:column;
+}
+.env-title { font-size:1.9em; font-weight:700; line-height:1.05; letter-spacing:-.01em; }
+.env-effective { font-size:1em; font-weight:700; margin:.05in 0 .09in .28in; }
+.env-fouo { font-size:1.6em; font-weight:700; letter-spacing:-.01em; margin-bottom:.12in; }
+.env-h { text-align:center; font-size:1.06em; font-weight:700; letter-spacing:.06em; margin:.06in 0 .07in; }
+.env-step { display:grid; grid-template-columns:1.35em 1fr; margin-bottom:.08in; }
+.env-step .n { font-weight:700; }
+.env-step p { margin:0; text-align:justify; }
+.env-step p + p { margin-top:.04in; }
+.env-caps { font-weight:700; }
+.env-table { width:100%; border-collapse:collapse; font-weight:700; font-size:1em; margin:.02in 0 .1in; }
+.env-table th { font-weight:700; text-align:left; padding:0 0 .03in; letter-spacing:.02em; }
+.env-table td { padding:0; white-space:nowrap; }
+.env-table .m { padding-right:.5em; }
+.env-table .y { padding-right:1.1em; }
+.env-table .auth { padding-right:.9em; }
+.env-note { margin:.02in 0 0; font-weight:700; }
+.env-spacer { flex:1; min-height:.06in; }
+.env-caption { text-align:center; font-size:.75rem; color:var(--gray-400); font-family:var(--sans); margin:0 0 1.5rem; }
+
+footer { border-top:1px solid var(--gray-200); background:#fff; margin-top:auto; }
+footer p { text-align:center; font-size:.8125rem; color:var(--gray-400); padding:1.5rem 0; margin:0; }
+
+/* ---- print ---- */
+@page { size: letter portrait; margin: 0.4in; }
+@media print {
+  body { background:#fff; }
+  nav, footer, .no-print { display:none !important; }
+  main { padding:0; }
+  .container { max-width:none; padding:0; }
+  .sheet-scroll { overflow:visible; padding:0; }
+  .sheet {
+    width:auto; max-width:none; margin:0; padding:0;
+    border:none; border-radius:0; box-shadow:none;
+    font-size:7pt; line-height:1.26;
+    break-after:page; page-break-after:always;
+  }
+  .fouo { font-size:7.5pt; }
+  .sheet-head { margin:.4rem 0 .7rem; }
+  .months { gap:.9rem 1.4rem; }
+
+  /* Envelope face on its own letter page — a proof sheet, so the envelope
+     edge stays visible as a faint outline. */
+  .env-wrap { display:block; }
+  .envelope {
+    margin:0 auto; box-shadow:none; outline:1px dashed #bbb;
+    break-before:page; page-break-before:always;
+    break-inside:avoid; page-break-inside:avoid;
+  }
+
+  /* "Print envelope only" — the page box IS the envelope, and the safe area
+     is carried by the @page margin (written by printEnvelopeOnly from the
+     same --env-pad-* tokens). Padding therefore drops to zero here: keeping
+     it would inset the content twice. */
+  html.envelope-only .sheet { display:none !important; }
+  html.envelope-only .envelope {
+    /* Height stays elastic so overflowing text can't be clipped. The floor is
+       only there to keep the closing note pushed toward the bottom when there
+       is spare room; it sits well under what fitEnvelope() leaves the content,
+       so it can never itself be what forces a second page. */
+    width:100%; height:auto; min-height:8in;
+    outline:none; padding:0;
+    break-before:auto; page-break-before:auto;
+  }
+}
